@@ -245,3 +245,4 @@ table.kz td.n{font-variant-numeric:tabular-nums}
 .b.tog.on i:after{content:"";width:8px;height:4px;border-left:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg) translate(1px,-1px)}
 @media (max-width:760px){.tb:hover{background:none}}
 @media (hover:none){.hb:hover,.b:hover,.ci:hover{background:inherit;border-color:inherit}.b.pri:hover{background:var(--acc)}}
+#svg.roomsel .wdims{display:none}

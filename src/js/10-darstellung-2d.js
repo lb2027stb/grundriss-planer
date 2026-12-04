@@ -44,10 +44,16 @@ function buildMarkup(fl,ex){
  for(const it of fl.items)s+=`<g ${ex?'':`data-type="item" data-id="${it.id}"`} transform="translate(${it.x} ${it.y}) rotate(${it.rot||0})">${shape(it.kind,it.w,it.h,it)}</g>`;
  for(const d of fl.dims)s+=dimMarkup(d,ex?'':`data-type="dim" data-id="${d.id}"`);
  if(doc.opts.autoDims)s+=autoDimsMarkup(fl);
- if(doc.opts.showDims){let t='';for(const w of fl.walls){const L=wallLen(w);if(L<30)continue;const ux=(w.x2-w.x1)/L,uy=(w.y2-w.y1)/L;let nx=-uy,ny=ux;if(ny>0||(Math.abs(ny)<1e-9&&nx>0)){nx=-nx;ny=-ny;}
-  const off=w.t/2+11,mx=(w.x1+w.x2)/2+nx*off,my=(w.y1+w.y2)/2+ny*off;let ang=Math.atan2(uy,ux)*180/Math.PI;if(ang>90||ang<=-90)ang+=180;
-  t+=`<text x="${mx}" y="${my}" font-size="14" fill="#64748b" text-anchor="middle" dominant-baseline="middle" stroke="#fff" stroke-width="3" paint-order="stroke" transform="rotate(${ang} ${mx} ${my})">${fmt(L/100)}</text>`;}
-  s+=`<g pointer-events="none">${t}</g>`;}
+ if(doc.opts.showDims){let t='';const placed=[];
+  // Wandlängen: bevorzugt oben/links der Wand; überlappt die Beschriftung eine andere, auf die Gegenseite ausweichen, sonst weglassen
+  const segD=(p,W)=>{const ex=W.x2-W.x1,ey=W.y2-W.y1,L2=ex*ex+ey*ey||1e-9,t=clamp(((p.x-W.x1)*ex+(p.y-W.y1)*ey)/L2,0,1);return Math.hypot(W.x1+ex*t-p.x,W.y1+ey*t-p.y);};
+  const onWall=(b,self,ux,uy)=>{const pts=[-.5,0,.5].map(f=>({x:b.x+ux*b.len*f,y:b.y+uy*b.len*f}));return fl.walls.some(W=>W!==self&&pts.some(p=>segD(p,W)<W.t/2+7));};
+  const hit=b=>placed.some(p=>Math.abs(p.x-b.x)<(p.w+b.w)/2&&Math.abs(p.y-b.y)<(p.h+b.h)/2);
+  for(const w of fl.walls){const L=wallLen(w);if(L<30)continue;const ux=(w.x2-w.x1)/L,uy=(w.y2-w.y1)/L;let nx=-uy,ny=ux;if(ny>0||(Math.abs(ny)<1e-9&&nx>0)){nx=-nx;ny=-ny;}
+   const txt=fmt(L/100),tw=txt.length*8.4+6,th=17,hor=Math.abs(ux)>=Math.abs(uy),off=w.t/2+12;let ang=Math.atan2(uy,ux)*180/Math.PI;if(ang>90||ang<=-90)ang+=180;
+   for(const sd of[1,-1]){const b={x:(w.x1+w.x2)/2+nx*off*sd,y:(w.y1+w.y2)/2+ny*off*sd,w:hor?tw:th,h:hor?th:tw,len:tw};if(hit(b)||onWall(b,w,ux,uy))continue;placed.push(b);
+    t+=`<text x="${b.x}" y="${b.y}" font-size="14" fill="#64748b" text-anchor="middle" dominant-baseline="middle" stroke="#fff" stroke-width="3" paint-order="stroke" transform="rotate(${ang} ${b.x} ${b.y})">${txt}</text>`;break;}}
+  s+=`<g class="wdims" pointer-events="none">${t}</g>`;}
  let lb='';for(const r of fl.rooms){const c=labelPos(r),W=roomWfl(fl,r);
   const extra=(r.factor??100)!==100?` (${r.factor} %)`:W.red>0.005?` · Wfl. ${fmt(W.wfl)}`:'';
   lb+=`<text x="${c.x}" y="${c.y-4}" font-size="22" font-weight="600" fill="#1f2937" text-anchor="middle" stroke="#fff" stroke-width="5" stroke-opacity=".7" paint-order="stroke">${esc(r.name)}</text><text x="${c.x}" y="${c.y+20}" font-size="17" fill="#374151" text-anchor="middle" stroke="#fff" stroke-width="5" stroke-opacity=".7" paint-order="stroke">${fmt(W.area)} m²${extra}</text>`;}
@@ -62,6 +68,7 @@ function renderOverlay(){
  const hdl=(x,y,type,id,h)=>{const on=activeH===String(h)&&sel&&sel.id===id;return`<circle class="hdl" cx="${x}" cy="${y}" r="${hs}" fill="${on?A:'#fff'}" stroke="${A}" stroke-width="${sw}" data-type="${type}" data-id="${id}" data-h="${h}"/>`;};
  const sq=(x,y,type,id,h)=>{const on=activeH===String(h)&&sel&&sel.id===id,z=hs*.85;return`<rect class="hdl" x="${x-z}" y="${y-z}" width="${2*z}" height="${2*z}" rx="${z*.3}" fill="${on?A:'#fff'}" stroke="${A}" stroke-width="${sw}" data-type="${type}" data-id="${id}" data-h="${h}"/>`;};
  const tag=(x,y,txt,col='#1e3a8a')=>`<text x="${x}" y="${y}" font-size="${13*k}" font-weight="600" text-anchor="middle" fill="${col}" stroke="#fff" stroke-width="${4*k}" paint-order="stroke" pointer-events="none">${txt}</text>`;
+ const pill=(x,y,txt,ang=0)=>{const w=(txt.length*7.4+14)*k,h=20*k;return`<g transform="translate(${x} ${y}) rotate(${ang})" pointer-events="none"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="#fff" stroke="${A}" stroke-width="${1.3*k}"/><text x="0" y="${4.6*k}" font-size="${13*k}" font-weight="600" text-anchor="middle" fill="${A}">${txt}</text></g>`;};
  const marker=q=>{const c=q.snap==='end'?'#16a34a':q.snap==='wall'?'#ea580c':A;return`<g pointer-events="none"><circle cx="${q.x}" cy="${q.y}" r="${5*k}" fill="none" stroke="${c}" stroke-width="${sw}"/><line x1="${q.x-10*k}" y1="${q.y}" x2="${q.x+10*k}" y2="${q.y}" stroke="${c}" stroke-width="${k}"/><line x1="${q.x}" y1="${q.y-10*k}" x2="${q.x}" y2="${q.y+10*k}" stroke="${c}" stroke-width="${k}"/></g>`;};
  const hl=(t,o)=>{switch(t){
   case 'wall':return`<line x1="${o.x1}" y1="${o.y1}" x2="${o.x2}" y2="${o.y2}" stroke="${A}" stroke-opacity=".35" stroke-width="${o.t+8*k}" stroke-linecap="square" pointer-events="none"/>`;
@@ -74,12 +81,15 @@ function renderOverlay(){
  if(msel.length){msel.forEach(m=>{const o=getObj(m);if(o)s+=hl(m.type,o);});}
  const o=getSel();
  if(sel&&!o)sel=null;
+ // Bei ausgewähltem Raum die grauen Wandlängen ausblenden – der Raum zeigt seine eigenen Innenmaße
+ svg.classList.toggle('roomsel',!!(o&&sel&&sel.type==='room'));
  if(o){s+=hl(sel.type,o);switch(sel.type){
   case 'wall':s+=tag((o.x1+o.x2)/2,(o.y1+o.y2)/2+4*k,fmt(wallLen(o)/100)+' m')+hdl(o.x1,o.y1,'wall',o.id,'1')+hdl(o.x2,o.y2,'wall',o.id,'2');break;
   case 'room':{const n=o.pts.length;
    for(let i=0;i<n;i++){const g=edgeGeom(o,i);s+=`<line x1="${g.P.x}" y1="${g.P.y}" x2="${g.Q.x}" y2="${g.Q.y}" stroke="transparent" stroke-width="${(touchMode?26:14)*k}" data-type="room" data-id="${o.id}" data-h="e${i}" class="hdl" style="cursor:${Math.abs(g.nrm.x)>.7?'ew-resize':Math.abs(g.nrm.y)>.7?'ns-resize':'move'}"/>`;
-    const m={x:(g.P.x+g.Q.x)/2,y:(g.P.y+g.Q.y)/2};let ti={x:m.x+g.nrm.x*16*k,y:m.y+g.nrm.y*16*k};if(!pointInPoly(ti,o.pts))ti={x:m.x-g.nrm.x*16*k,y:m.y-g.nrm.y*16*k};
-    if(g.L*view.s>50)s+=tag(ti.x,ti.y+4*k,fmt(g.L/100),'#2563eb');}
+    // Innenmaß als Plakette parallel zur Kante, mit Abstand zum Ziehgriff in der Kantenmitte
+    const m={x:(g.P.x+g.Q.x)/2,y:(g.P.y+g.Q.y)/2},off=hs+16*k;let ti={x:m.x+g.nrm.x*off,y:m.y+g.nrm.y*off};if(!pointInPoly(ti,o.pts))ti={x:m.x-g.nrm.x*off,y:m.y-g.nrm.y*off};
+    if(g.L*view.s>70){let ang=Math.atan2(g.u.y,g.u.x)*180/Math.PI;if(ang>90||ang<=-90)ang+=180;s+=pill(ti.x,ti.y,fmt(g.L/100)+' m',ang);}}
    for(let i=0;i<n;i++){const g=edgeGeom(o,i);if(g.L*view.s>34)s+=sq((g.P.x+g.Q.x)/2,(g.P.y+g.Q.y)/2,'room',o.id,'e'+i);}
    o.pts.forEach((p,i)=>s+=hdl(p.x,p.y,'room',o.id,'v'+i));break;}
   case 'item':s+=`<g transform="translate(${o.x} ${o.y}) rotate(${o.rot||0})"><line x1="0" y1="${-o.h/2}" x2="0" y2="${-o.h/2-26*k}" stroke="${A}" stroke-width="${sw}" pointer-events="none"/>${hdl(0,-o.h/2-26*k,'item',o.id,'rot')}<rect class="hdl" x="${o.w/2-hs}" y="${o.h/2-hs}" width="${2*hs}" height="${2*hs}" fill="#fff" stroke="${A}" stroke-width="${sw}" data-type="item" data-id="${o.id}" data-h="rs" style="cursor:nwse-resize"/></g>`;break;
