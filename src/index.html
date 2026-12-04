@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ffffff">
+<title>Grundriss-Planer</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Grundriss">
+<style>
+/*@@CSS@@*/
+</style>
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><svg viewBox="0 0 24 24" class="i"><path d="M3 3h18v18H3z M3 12h8 M11 12v9 M15 3v6 M15 13h6"/></svg><span class="lt">Grundriss-Planer</span></div>
+  <div id="menu">
+    <button class="hb o1" data-cmd="proj" data-icon="proj" title="Alle Projekte und Sicherungskopien"><span class="lbl">Projekte</span></button>
+    <button class="hb o1" data-cmd="new" data-icon="new" title="Neuer Plan (der aktuelle bleibt unter „Projekte“ erhalten)"><span class="lbl">Neu</span></button>
+    <button class="hb o1" data-cmd="open" data-icon="open" title="Plan-Datei öffnen (Strg+O)"><span class="lbl">Öffnen</span></button>
+    <button class="hb o1" data-cmd="save" data-icon="save" title="Plan als Datei speichern (Strg+S)"><span class="lbl">Speichern</span></button>
+    <button class="hb o6" data-cmd="png" data-icon="png" title="Als Bild exportieren"><span class="lbl">Bild (PNG)</span></button>
+    <button class="hb o6" data-cmd="svg" data-icon="svg" title="Als Vektorgrafik exportieren"><span class="lbl">SVG</span></button>
+    <button class="hb o6" data-cmd="csv" data-icon="csv" title="Flächenaufstellung als Tabelle (CSV für Excel)"><span class="lbl">Excel</span></button>
+    <button class="hb o6" data-cmd="print" data-icon="print" title="Drucken oder als PDF speichern (Strg+P)"><span class="lbl">Drucken / PDF</span></button>
+    <button class="hb ic o8" data-cmd="help" data-icon="help" title="Hilfe"><span class="lbl mo">Hilfe</span></button>
+  </div>
+  <span class="sep o2"></span>
+  <button class="hb ic o3" data-cmd="undo" data-icon="undo" title="Rückgängig (Strg+Z)"></button>
+  <button class="hb ic o3" data-cmd="redo" data-icon="redo" title="Wiederholen (Strg+Y)"></button>
+  <span class="sep o4 dz"></span>
+  <button class="hb ic o4 dz" data-cmd="zout" data-icon="zout" title="Verkleinern (−)"></button>
+  <button class="hb ic o4 dz" data-cmd="zin" data-icon="zin" title="Vergrößern (+)"></button>
+  <button class="hb o4" data-cmd="fit" data-icon="fit" title="Ganzen Plan zeigen (0)"><span class="lbl">Einpassen</span></button>
+  <div class="seg o4" id="viewSeg" title="Zwischen Grundriss und 3D-Ansicht wechseln"><button data-view="2d" class="on">2D</button><button data-view="3d">3D</button></div>
+  <span class="grow o5"></span>
+  <span class="sep o7 dz"></span>
+  <button class="hb ic o9" id="menuBtn" data-icon="more" title="Menü"></button>
+</header>
+
+<nav id="tools"></nav>
+
+<main id="stage">
+  <svg id="svg" class="c-select">
+    <defs>
+      <pattern id="gMinor" patternUnits="userSpaceOnUse" width="10" height="10"><path id="gMinorP" d="M10 0H0V10" fill="none" stroke="#eef1f6"/></pattern>
+      <pattern id="gMajor" patternUnits="userSpaceOnUse" width="100" height="100"><path id="gMajorP" d="M100 0H0V100" fill="none" stroke="#dce2eb"/></pattern>
+    </defs>
+    <g id="world">
+      <g id="grid"><rect x="-100000" y="-100000" width="200000" height="200000" fill="url(#gMinor)"/><rect x="-100000" y="-100000" width="200000" height="200000" fill="url(#gMajor)"/></g>
+      <g id="content"></g>
+      <g id="overlay"></g>
+    </g>
+  </svg>
+  <div id="view3d">
+    <canvas id="cv3d"></canvas>
+    <div id="bar3d">
+      <div class="seg" id="seg3d"><button data-m3="floor" class="on">Aktuelle Etage</button><button data-m3="house">Ganzes Haus</button></div>
+      <label><input type="checkbox" id="o3half"> Wände halbhoch</label>
+      <label><input type="checkbox" id="o3roof" checked> Dach</label>
+      <button class="b" id="o3reset">Ansicht zurücksetzen</button>
+      <button class="b" id="o3png">Bild speichern</button>
+      <span class="hint" id="hint3d">Ziehen = drehen · Rechte Maustaste = verschieben · Mausrad = zoomen</span>
+    </div>
+    <div id="msg3d"></div>
+  </div>
+  <div id="topt"></div>
+  <div id="floors"></div>
+  <div id="northbox" title="Nordrichtung (einstellbar unter Plan-Einstellungen)"></div>
+  <div id="scalebar"><span id="sbl">1 m</span><div class="bar" id="sbb"></div></div>
+  <div id="selbar"></div>
+  <div id="lenbox"></div>
+  <div id="toast"></div>
+</main>
+
+<aside id="side">
+  <div id="sheetHead"><b id="sheetTitle">Details</b><button class="b" id="sheetClose">Schließen</button></div>
+  <details open id="dProps"><summary>Eigenschaften</summary><div class="pad" id="props"></div></details>
+  <details open id="dLib"><summary>Möbel &amp; Einrichtung</summary><div class="pad cat" id="lib"></div></details>
+  <details open id="dAreas"><summary>Flächenübersicht</summary><div class="pad" id="areas"></div></details>
+</aside>
+
+<footer>
+  <span id="coords">X 0,00 m · Y 0,00 m</span>
+  <span id="zoomInfo"></span>
+  <label title="Punkte rasten am Raster ein (Alt gedrückt halten = aus)"><input type="checkbox" id="snapGrid"> Am Raster ausrichten</label>
+  <label title="Punkte rasten an Wandenden und Wänden ein"><input type="checkbox" id="snapObj"> An Wänden fangen</label>
+  <span class="grow"></span>
+  <span id="saved">Wird automatisch im Browser gespeichert</span>
+</footer>
+
+<datalist id="roomNames"></datalist>
+<input type="file" id="openFile" accept=".json,application/json" hidden>
+<input type="file" id="bgFile" accept="image/*,application/pdf,.pdf" hidden>
+
+<div class="modal hidden" id="modal"><div class="mbox">
+  <h2>Willkommen beim Grundriss-Planer</h2>
+  <p class="sub">Erstellen Sie in wenigen Minuten einen maßstabsgetreuen Grundriss – mit automatischer Flächenberechnung und 3D-Ansicht.</p>
+  <div class="steps">
+    <div><b><span>1</span>Wände zeichnen</b><p>Werkzeug <em>Wand</em> wählen und Eckpunkte anklicken. Länge direkt eintippen (z.&nbsp;B. <kbd class="k">4,5</kbd> <kbd class="k">Enter</kbd>).</p></div>
+    <div><b><span>2</span>Räume erkennen</b><p>Werkzeug <em>Raum</em> wählen und in eine geschlossene Fläche klicken. Ecken und Kanten ziehen – die Wände wandern mit.</p></div>
+    <div><b><span>3</span>Türen &amp; Fenster</b><p>Werkzeug wählen und auf eine Wand klicken. Höhen und Brüstung stellen Sie rechts ein.</p></div>
+    <div><b><span>4</span>Einrichten &amp; 3D</b><p>Möbel von rechts auf den Plan ziehen. Oben auf <b>3D</b> klicken, um alles räumlich zu sehen.</p></div>
+  </div>
+  <div class="keys">Mehrere Elemente: <kbd class="k">Strg</kbd>+Klick oder Rahmen ziehen · Ansicht verschieben: rechte Maustaste oder <kbd class="k">Leertaste</kbd>+Ziehen · Zoomen: Mausrad · Punkt / Auswahl verschieben: Pfeiltasten · Rückgängig: <kbd class="k">Strg</kbd>+<kbd class="k">Z</kbd> · Löschen: <kbd class="k">Entf</kbd><br>Auf Tablet &amp; Smartphone: mit <b>zwei Fingern</b> verschieben und zoomen. Punkte, Türen und Möbel werden beim <b>Loslassen</b> gesetzt. Für mehrere Elemente „Mehrfachauswahl“ einschalten.<br>Ihr Plan wird automatisch im Browser gespeichert. Mit „Speichern“ sichern Sie ihn zusätzlich als Datei.</div>
+  <div class="mbtns"><button class="b" id="mSample">Beispiel-Wohnung laden</button><button class="b pri" id="mStart">Los geht's</button></div>
+</div></div>
+
+<div class="modal hidden" id="pmodal"><div class="mbox wide">
+  <div class="mhead"><h2 id="pmTitle">Projekte</h2><button class="b" id="pmClose">Schließen</button></div>
+  <div id="pmBody"></div>
+</div></div>
+
+<script type="text/plain" id="lib-three">/*@@THREE@@*/</script>
+<script type="text/plain" id="lib-orbit">/*@@ORBIT@@*/</script>
+<script>
+/*@@JS@@*/
+</script>
+</body>
+</html>

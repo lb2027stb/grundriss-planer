@@ -1,0 +1,30 @@
+# Grundriss-Planer – Anleitung
+
+## Benutzen
+- **Am PC:** `index.html` doppelklicken. Läuft komplett offline, auch 3D.
+  Nur das Einlesen einer **PDF-Vorlage** braucht Internet.
+- **Weitergeben:** nur die Datei `index.html` verschicken (ca. 860 KB).
+- **Smartphone/Tablet:** den ganzen Ordner (ohne `src/`, `build.py`, `ANLEITUNG.md`) auf einen
+  Webspace mit https hochladen. Link am Handy öffnen →
+  Android/Chrome: „App installieren“ · iPhone/Safari: Teilen → „Zum Home-Bildschirm“.
+  Danach startet er wie eine App und funktioniert auch offline.
+
+Pläne werden im jeweiligen Browser gespeichert (Menü „Projekte“). Zum Übertragen auf ein
+anderes Gerät: „Speichern“ → `.grundriss.json` → dort „Öffnen“.
+
+## Dateien
+| Datei | Zweck |
+|---|---|
+| `index.html` | **Fertiges Programm** (wird erzeugt, nicht von Hand bearbeiten) |
+| `src/index.html`, `src/css/app.css`, `src/js/*.js` | Quellcode, nach Themen aufgeteilt |
+| `src/lib/` | 3D-Bibliothek Three.js 0.160 (MIT-Lizenz) |
+| `build.py` | baut aus `src/` die `index.html` |
+| `manifest.webmanifest`, `sw.js`, `icon*` | nur für die Installation als App auf dem Smartphone |
+| `index.vorher.html` | Stand vor dem Umbau (kann gelöscht werden) |
+
+## Ändern
+Dateien in `src/` bearbeiten, dann:
+
+```
+python build.py
+```
