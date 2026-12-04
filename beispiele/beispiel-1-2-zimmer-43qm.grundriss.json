@@ -1,0 +1,530 @@
+{
+ "version": 2,
+ "id": "b00015proj",
+ "name": "Beispiel 1 – 2-Zimmer-Wohnung",
+ "grid": 10,
+ "floors": [
+  {
+   "id": "b00014",
+   "name": "Erdgeschoss",
+   "h": 250,
+   "slab": 20,
+   "roof": {
+    "type": "none",
+    "pitch": 35,
+    "dir": "x",
+    "ov": 40,
+    "eave": null
+   },
+   "walls": [
+    {
+     "id": "b00001",
+     "x1": 0,
+     "y1": 0,
+     "x2": 780,
+     "y2": 0,
+     "t": 36.5
+    },
+    {
+     "id": "b00002",
+     "x1": 780,
+     "y1": 0,
+     "x2": 780,
+     "y2": 640,
+     "t": 36.5
+    },
+    {
+     "id": "b00003",
+     "x1": 780,
+     "y1": 640,
+     "x2": 0,
+     "y2": 640,
+     "t": 36.5
+    },
+    {
+     "id": "b00004",
+     "x1": 0,
+     "y1": 640,
+     "x2": 0,
+     "y2": 0,
+     "t": 36.5
+    },
+    {
+     "id": "b00005",
+     "x1": 0,
+     "y1": 360,
+     "x2": 780,
+     "y2": 360,
+     "t": 11.5
+    },
+    {
+     "id": "b00006",
+     "x1": 450,
+     "y1": 0,
+     "x2": 450,
+     "y2": 360,
+     "t": 11.5
+    },
+    {
+     "id": "b00007",
+     "x1": 260,
+     "y1": 360,
+     "x2": 260,
+     "y2": 640,
+     "t": 11.5
+    },
+    {
+     "id": "b00008",
+     "x1": 520,
+     "y1": 360,
+     "x2": 520,
+     "y2": 640,
+     "t": 11.5
+    }
+   ],
+   "rooms": [
+    {
+     "id": "b00009",
+     "name": "Wohnzimmer",
+     "pts": [
+      {
+       "x": 18.25,
+       "y": 18.25
+      },
+      {
+       "x": 444.25,
+       "y": 18.25
+      },
+      {
+       "x": 444.25,
+       "y": 354.25
+      },
+      {
+       "x": 18.25,
+       "y": 354.25
+      }
+     ],
+     "seed": {
+      "x": 225,
+      "y": 180
+     },
+     "color": "#fde68a",
+     "factor": 100,
+     "free": false
+    },
+    {
+     "id": "b0000a",
+     "name": "Schlafzimmer",
+     "pts": [
+      {
+       "x": 455.75,
+       "y": 18.25
+      },
+      {
+       "x": 761.75,
+       "y": 18.25
+      },
+      {
+       "x": 761.75,
+       "y": 354.25
+      },
+      {
+       "x": 455.75,
+       "y": 354.25
+      }
+     ],
+     "seed": {
+      "x": 615,
+      "y": 180
+     },
+     "color": "#bfdbfe",
+     "factor": 100,
+     "free": false
+    },
+    {
+     "id": "b0000b",
+     "name": "Küche",
+     "pts": [
+      {
+       "x": 18.25,
+       "y": 365.75
+      },
+      {
+       "x": 254.25,
+       "y": 365.75
+      },
+      {
+       "x": 254.25,
+       "y": 621.75
+      },
+      {
+       "x": 18.25,
+       "y": 621.75
+      }
+     ],
+     "seed": {
+      "x": 130,
+      "y": 500
+     },
+     "color": "#bbf7d0",
+     "factor": 100,
+     "free": false
+    },
+    {
+     "id": "b0000c",
+     "name": "Flur",
+     "pts": [
+      {
+       "x": 265.75,
+       "y": 365.75
+      },
+      {
+       "x": 514.25,
+       "y": 365.75
+      },
+      {
+       "x": 514.25,
+       "y": 621.75
+      },
+      {
+       "x": 265.75,
+       "y": 621.75
+      }
+     ],
+     "seed": {
+      "x": 390,
+      "y": 500
+     },
+     "color": "#e5e7eb",
+     "factor": 100,
+     "free": false
+    },
+    {
+     "id": "b0000d",
+     "name": "Bad",
+     "pts": [
+      {
+       "x": 525.75,
+       "y": 365.75
+      },
+      {
+       "x": 761.75,
+       "y": 365.75
+      },
+      {
+       "x": 761.75,
+       "y": 621.75
+      },
+      {
+       "x": 525.75,
+       "y": 621.75
+      }
+     ],
+     "seed": {
+      "x": 650,
+      "y": 500
+     },
+     "color": "#a5f3fc",
+     "factor": 100,
+     "free": false
+    }
+   ],
+   "openings": [
+    {
+     "id": "b0000e",
+     "type": "door",
+     "wallId": "b00003",
+     "d": 390,
+     "w": 101,
+     "side": 1,
+     "flip": false
+    },
+    {
+     "id": "b0000f",
+     "type": "door",
+     "wallId": "b00005",
+     "d": 395,
+     "w": 88.5,
+     "side": -1,
+     "flip": false
+    },
+    {
+     "id": "b0000g",
+     "type": "door",
+     "wallId": "b00007",
+     "d": 225,
+     "w": 88.5,
+     "side": 1,
+     "flip": false
+    },
+    {
+     "id": "b0000h",
+     "type": "door",
+     "wallId": "b00008",
+     "d": 140,
+     "w": 76,
+     "side": -1,
+     "flip": false
+    },
+    {
+     "id": "b0000i",
+     "type": "door",
+     "wallId": "b00006",
+     "d": 290,
+     "w": 88.5,
+     "side": -1,
+     "flip": false
+    },
+    {
+     "id": "b0000j",
+     "type": "window",
+     "wallId": "b00001",
+     "d": 225,
+     "w": 150
+    },
+    {
+     "id": "b0000k",
+     "type": "window",
+     "wallId": "b00004",
+     "d": 460,
+     "w": 100
+    },
+    {
+     "id": "b0000l",
+     "type": "window",
+     "wallId": "b00001",
+     "d": 615,
+     "w": 120
+    },
+    {
+     "id": "b0000m",
+     "type": "window",
+     "wallId": "b00002",
+     "d": 180,
+     "w": 100
+    },
+    {
+     "id": "b0000n",
+     "type": "window",
+     "wallId": "b00004",
+     "d": 140,
+     "w": 100
+    },
+    {
+     "id": "b0000o",
+     "type": "window",
+     "wallId": "b00002",
+     "d": 500,
+     "w": 60
+    }
+   ],
+   "items": [
+    {
+     "id": "b0000p",
+     "kind": "sofa",
+     "label": "Sofa",
+     "x": 178,
+     "y": 299,
+     "w": 220,
+     "h": 90,
+     "rot": 180,
+     "hz": 85,
+     "z": 0
+    },
+    {
+     "id": "b0000q",
+     "kind": "couchtisch",
+     "label": "Couchtisch",
+     "x": 178,
+     "y": 194,
+     "w": 110,
+     "h": 60,
+     "rot": 0,
+     "hz": 45,
+     "z": 0
+    },
+    {
+     "id": "b0000r",
+     "kind": "tv",
+     "label": "TV-Board",
+     "x": 178,
+     "y": 41,
+     "w": 180,
+     "h": 45,
+     "rot": 0,
+     "hz": 50,
+     "z": 0
+    },
+    {
+     "id": "b0000s",
+     "kind": "regal",
+     "label": "Regal",
+     "x": 426,
+     "y": 108,
+     "w": 100,
+     "h": 35,
+     "rot": 90,
+     "hz": 200,
+     "z": 0
+    },
+    {
+     "id": "b0000t",
+     "kind": "pflanze",
+     "label": "Pflanze",
+     "x": 48,
+     "y": 48,
+     "w": 50,
+     "h": 50,
+     "rot": 0,
+     "hz": 120,
+     "z": 0
+    },
+    {
+     "id": "b0000u",
+     "kind": "bett2",
+     "label": "Doppelbett",
+     "x": 606,
+     "y": 118,
+     "w": 180,
+     "h": 200,
+     "rot": 0,
+     "hz": 90,
+     "z": 0
+    },
+    {
+     "id": "b0000v",
+     "kind": "nachttisch",
+     "label": "Nachttisch",
+     "x": 491,
+     "y": 38,
+     "w": 45,
+     "h": 40,
+     "rot": 0,
+     "hz": 55,
+     "z": 0
+    },
+    {
+     "id": "b0000w",
+     "kind": "schrank",
+     "label": "Kleiderschrank",
+     "x": 732,
+     "y": 244,
+     "w": 180,
+     "h": 60,
+     "rot": 270,
+     "hz": 220,
+     "z": 0
+    },
+    {
+     "id": "b0000x",
+     "kind": "kuechenzeile",
+     "label": "Küchenzeile",
+     "x": 48,
+     "y": 496,
+     "w": 240,
+     "h": 60,
+     "rot": 90,
+     "hz": 90,
+     "z": 0
+    },
+    {
+     "id": "b0000y",
+     "kind": "tisch_rund",
+     "label": "Runder Tisch",
+     "x": 194,
+     "y": 431,
+     "w": 90,
+     "h": 90,
+     "rot": 0,
+     "hz": 75,
+     "z": 0
+    },
+    {
+     "id": "b0000z",
+     "kind": "garderobe",
+     "label": "Garderobe",
+     "x": 336,
+     "y": 386,
+     "w": 100,
+     "h": 40,
+     "rot": 0,
+     "hz": 180,
+     "z": 0
+    },
+    {
+     "id": "b00010",
+     "kind": "dusche",
+     "label": "Dusche",
+     "x": 717,
+     "y": 411,
+     "w": 90,
+     "h": 90,
+     "rot": 0,
+     "hz": 200,
+     "z": 0
+    },
+    {
+     "id": "b00011",
+     "kind": "wc",
+     "label": "WC",
+     "x": 732,
+     "y": 577,
+     "w": 38,
+     "h": 60,
+     "rot": 270,
+     "hz": 80,
+     "z": 0
+    },
+    {
+     "id": "b00012",
+     "kind": "waschbecken",
+     "label": "Waschbecken",
+     "x": 596,
+     "y": 389,
+     "w": 60,
+     "h": 45,
+     "rot": 0,
+     "hz": 85,
+     "z": 0
+    },
+    {
+     "id": "b00013",
+     "kind": "waschmaschine",
+     "label": "Waschmaschine",
+     "x": 566,
+     "y": 592,
+     "w": 60,
+     "h": 60,
+     "rot": 0,
+     "hz": 85,
+     "z": 0
+    }
+   ],
+   "texts": [],
+   "dims": [],
+   "bg": null
+  }
+ ],
+ "cur": 0,
+ "images": {},
+ "opts": {
+  "wallT": 24,
+  "autoWalls": true,
+  "doorW": 88.5,
+  "winW": 120,
+  "openW": 100,
+  "snapGrid": true,
+  "snapObj": true,
+  "showGrid": true,
+  "showDims": true,
+  "showBelow": true,
+  "autoDims": false
+ },
+ "meta": {
+  "addr": "Musterstraße 1, 12345 Musterstadt",
+  "client": "",
+  "author": "",
+  "north": 0,
+  "showNorth": true
+ }
+}

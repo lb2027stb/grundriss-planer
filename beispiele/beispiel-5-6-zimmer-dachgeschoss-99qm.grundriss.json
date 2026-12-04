@@ -1,0 +1,1008 @@
+{
+ "version": 2,
+ "id": "b0008oproj",
+ "name": "Beispiel 5 – 6-Zimmer-Dachgeschosswohnung",
+ "grid": 10,
+ "floors": [
+  {
+   "id": "b0008n",
+   "name": "Dachgeschoss",
+   "h": 250,
+   "slab": 20,
+   "roof": {
+    "type": "none",
+    "pitch": 35,
+    "dir": "x",
+    "ov": 40,
+    "eave": null
+   },
+   "walls": [
+    {
+     "id": "b0006j",
+     "x1": 0,
+     "y1": 0,
+     "x2": 1420,
+     "y2": 0,
+     "t": 36.5,
+     "slope": {
+      "knee": 100,
+      "pitch": 45,
+      "side": 1
+     }
+    },
+    {
+     "id": "b0006k",
+     "x1": 1420,
+     "y1": 0,
+     "x2": 1420,
+     "y2": 850,
+     "t": 36.5
+    },
+    {
+     "id": "b0006l",
+     "x1": 1420,
+     "y1": 850,
+     "x2": 0,
+     "y2": 850,
+     "t": 36.5
+    },
+    {
+     "id": "b0006m",
+     "x1": 0,
+     "y1": 850,
+     "x2": 0,
+     "y2": 0,
+     "t": 36.5
+    },
+    {
+     "id": "b0006n",
+     "x1": 480,
+     "y1": 0,
+     "x2": 480,
+     "y2": 850,
+     "t": 24
+    },
+    {
+     "id": "b0006o",
+     "x1": 0,
+     "y1": 520,
+     "x2": 480,
+     "y2": 520,
+     "t": 11.5
+    },
+    {
+     "id": "b0006p",
+     "x1": 480,
+     "y1": 440,
+     "x2": 1420,
+     "y2": 440,
+     "t": 11.5
+    },
+    {
+     "id": "b0006q",
+     "x1": 480,
+     "y1": 570,
+     "x2": 1420,
+     "y2": 570,
+     "t": 11.5
+    },
+    {
+     "id": "b0006r",
+     "x1": 820,
+     "y1": 0,
+     "x2": 820,
+     "y2": 440,
+     "t": 11.5
+    },
+    {
+     "id": "b0006s",
+     "x1": 1120,
+     "y1": 0,
+     "x2": 1120,
+     "y2": 440,
+     "t": 11.5
+    },
+    {
+     "id": "b0006t",
+     "x1": 800,
+     "y1": 570,
+     "x2": 800,
+     "y2": 850,
+     "t": 11.5
+    },
+    {
+     "id": "b0006u",
+     "x1": 1080,
+     "y1": 570,
+     "x2": 1080,
+     "y2": 850,
+     "t": 11.5
+    },
+    {
+     "id": "b0006v",
+     "x1": 1300,
+     "y1": 570,
+     "x2": 1300,
+     "y2": 850,
+     "t": 11.5
+    }
+   ],
+   "rooms": [
+    {
+     "id": "b0006w",
+     "name": "Wohnzimmer",
+     "pts": [
+      {
+       "x": 18.25,
+       "y": 18.25
+      },
+      {
+       "x": 468,
+       "y": 18.25
+      },
+      {
+       "x": 468,
+       "y": 514.25
+      },
+      {
+       "x": 18.25,
+       "y": 514.25
+      }
+     ],
+     "seed": {
+      "x": 240,
+      "y": 260
+     },
+     "color": "#fde68a",
+     "factor": 100,
+     "free": false
+    },
+    {
+     "id": "b0006x",
+     "name": "Küche",
+     "pts": [
+      {
+       "x": 18.25,
+       "y": 525.75
+      },
+      {
+       "x": 468,
+       "y": 525.75
+      },
+      {
+       "x": 468,
+       "y": 831.75
+      },
+      {
+       "x": 18.25,
+       "y": 831.75
+      }
+     ],
+     "seed": {
+      "x": 240,
+      "y": 685
+     },
+     "color": "#bfdbfe",
+     "factor": 100,
+     "free": false
+    },
+    {
+     "id": "b0006y",
+     "name": "Schlafzimmer",
+     "pts": [
+      {
+       "x": 492,
+       "y": 18.25
+      },
+      {
+       "x": 814.25,
+       "y": 18.25
+      },
+      {
+       "x": 814.25,
+       "y": 434.25
+      },
+      {
+       "x": 492,
+       "y": 434.25
+      }
+     ],
+     "seed": {
+      "x": 650,
+      "y": 220
+     },
+     "color": "#bbf7d0",
+     "factor": 100,
+     "free": false
+    },
+    {
+     "id": "b0006z",
+     "name": "Kinderzimmer 1",
+     "pts": [
+      {
+       "x": 825.75,
+       "y": 18.25
+      },
+      {
+       "x": 1114.25,
+       "y": 18.25
+      },
+      {
+       "x": 1114.25,
+       "y": 434.25
+      },
+      {
+       "x": 825.75,
+       "y": 434.25
+      }
+     ],
+     "seed": {
+      "x": 970,
+      "y": 220
+     },
+     "color": "#fecaca",
+     "factor": 100,
+     "free": false
+    },
+    {
+     "id": "b00070",
+     "name": "Kinderzimmer 2",
+     "pts": [
+      {
+       "x": 1125.75,
+       "y": 18.25
+      },
+      {
+       "x": 1401.75,
+       "y": 18.25
+      },
+      {
+       "x": 1401.75,
+       "y": 434.25
+      },
+      {
+       "x": 1125.75,
+       "y": 434.25
+      }
+     ],
+     "seed": {
+      "x": 1270,
+      "y": 220
+     },
+     "color": "#ddd6fe",
+     "factor": 100,
+     "free": false
+    },
+    {
+     "id": "b00071",
+     "name": "Flur",
+     "pts": [
+      {
+       "x": 492,
+       "y": 445.75
+      },
+      {
+       "x": 1401.75,
+       "y": 445.75
+      },
+      {
+       "x": 1401.75,
+       "y": 564.25
+      },
+      {
+       "x": 492,
+       "y": 564.25
+      }
+     ],
+     "seed": {
+      "x": 950,
+      "y": 505
+     },
+     "color": "#e5e7eb",
+     "factor": 100,
+     "free": false
+    },
+    {
+     "id": "b00072",
+     "name": "Kinderzimmer 3",
+     "pts": [
+      {
+       "x": 492,
+       "y": 575.75
+      },
+      {
+       "x": 794.25,
+       "y": 575.75
+      },
+      {
+       "x": 794.25,
+       "y": 831.75
+      },
+      {
+       "x": 492,
+       "y": 831.75
+      }
+     ],
+     "seed": {
+      "x": 640,
+      "y": 710
+     },
+     "color": "#c7d2fe",
+     "factor": 100,
+     "free": false
+    },
+    {
+     "id": "b00073",
+     "name": "Arbeitszimmer",
+     "pts": [
+      {
+       "x": 805.75,
+       "y": 575.75
+      },
+      {
+       "x": 1074.25,
+       "y": 575.75
+      },
+      {
+       "x": 1074.25,
+       "y": 831.75
+      },
+      {
+       "x": 805.75,
+       "y": 831.75
+      }
+     ],
+     "seed": {
+      "x": 940,
+      "y": 710
+     },
+     "color": "#fed7aa",
+     "factor": 100,
+     "free": false
+    },
+    {
+     "id": "b00074",
+     "name": "Bad",
+     "pts": [
+      {
+       "x": 1085.75,
+       "y": 575.75
+      },
+      {
+       "x": 1294.25,
+       "y": 575.75
+      },
+      {
+       "x": 1294.25,
+       "y": 831.75
+      },
+      {
+       "x": 1085.75,
+       "y": 831.75
+      }
+     ],
+     "seed": {
+      "x": 1190,
+      "y": 710
+     },
+     "color": "#a5f3fc",
+     "factor": 100,
+     "free": false
+    },
+    {
+     "id": "b00075",
+     "name": "Hauswirtschaftsraum",
+     "pts": [
+      {
+       "x": 1305.75,
+       "y": 575.75
+      },
+      {
+       "x": 1401.75,
+       "y": 575.75
+      },
+      {
+       "x": 1401.75,
+       "y": 831.75
+      },
+      {
+       "x": 1305.75,
+       "y": 831.75
+      }
+     ],
+     "seed": {
+      "x": 1360,
+      "y": 710
+     },
+     "color": "#e5e7eb",
+     "factor": 100,
+     "free": false
+    }
+   ],
+   "openings": [
+    {
+     "id": "b00076",
+     "type": "door",
+     "wallId": "b0006k",
+     "d": 505,
+     "w": 101,
+     "side": 1,
+     "flip": false
+    },
+    {
+     "id": "b00077",
+     "type": "door",
+     "wallId": "b0006n",
+     "d": 480,
+     "w": 88.5,
+     "side": 1,
+     "flip": false
+    },
+    {
+     "id": "b00078",
+     "type": "opening",
+     "wallId": "b0006o",
+     "d": 240,
+     "w": 140
+    },
+    {
+     "id": "b00079",
+     "type": "door",
+     "wallId": "b0006p",
+     "d": 170,
+     "w": 88.5,
+     "side": -1,
+     "flip": false
+    },
+    {
+     "id": "b0007a",
+     "type": "door",
+     "wallId": "b0006p",
+     "d": 490,
+     "w": 88.5,
+     "side": -1,
+     "flip": false
+    },
+    {
+     "id": "b0007b",
+     "type": "door",
+     "wallId": "b0006p",
+     "d": 790,
+     "w": 88.5,
+     "side": -1,
+     "flip": false
+    },
+    {
+     "id": "b0007c",
+     "type": "door",
+     "wallId": "b0006q",
+     "d": 160,
+     "w": 88.5,
+     "side": 1,
+     "flip": false
+    },
+    {
+     "id": "b0007d",
+     "type": "door",
+     "wallId": "b0006q",
+     "d": 460,
+     "w": 88.5,
+     "side": 1,
+     "flip": false
+    },
+    {
+     "id": "b0007e",
+     "type": "door",
+     "wallId": "b0006q",
+     "d": 710,
+     "w": 76,
+     "side": 1,
+     "flip": false
+    },
+    {
+     "id": "b0007f",
+     "type": "door",
+     "wallId": "b0006q",
+     "d": 880,
+     "w": 63.5,
+     "side": 1,
+     "flip": false
+    },
+    {
+     "id": "b0007g",
+     "type": "window",
+     "wallId": "b0006m",
+     "d": 590,
+     "w": 150
+    },
+    {
+     "id": "b0007h",
+     "type": "window",
+     "wallId": "b0006m",
+     "d": 150,
+     "w": 100
+    },
+    {
+     "id": "b0007i",
+     "type": "window",
+     "wallId": "b0006l",
+     "d": 1180,
+     "w": 150
+    },
+    {
+     "id": "b0007j",
+     "type": "window",
+     "wallId": "b0006k",
+     "d": 220,
+     "w": 120
+    },
+    {
+     "id": "b0007k",
+     "type": "window",
+     "wallId": "b0006l",
+     "d": 780,
+     "w": 120
+    },
+    {
+     "id": "b0007l",
+     "type": "window",
+     "wallId": "b0006l",
+     "d": 480,
+     "w": 100
+    },
+    {
+     "id": "b0007m",
+     "type": "window",
+     "wallId": "b0006l",
+     "d": 230,
+     "w": 60
+    }
+   ],
+   "items": [
+    {
+     "id": "b0007q",
+     "kind": "sofa",
+     "label": "Sofa",
+     "x": 218,
+     "y": 459,
+     "w": 240,
+     "h": 90,
+     "rot": 180,
+     "hz": 85,
+     "z": 0
+    },
+    {
+     "id": "b0007r",
+     "kind": "sessel",
+     "label": "Sessel",
+     "x": 408,
+     "y": 364,
+     "w": 80,
+     "h": 80,
+     "rot": 270,
+     "hz": 85,
+     "z": 0
+    },
+    {
+     "id": "b0007s",
+     "kind": "couchtisch",
+     "label": "Couchtisch",
+     "x": 218,
+     "y": 349,
+     "w": 110,
+     "h": 60,
+     "rot": 0,
+     "hz": 45,
+     "z": 0
+    },
+    {
+     "id": "b0007t",
+     "kind": "tv",
+     "label": "TV-Board",
+     "x": 41,
+     "y": 294,
+     "w": 180,
+     "h": 45,
+     "rot": 90,
+     "hz": 50,
+     "z": 0
+    },
+    {
+     "id": "b0007u",
+     "kind": "pflanze",
+     "label": "Pflanze",
+     "x": 48,
+     "y": 484,
+     "w": 50,
+     "h": 50,
+     "rot": 0,
+     "hz": 120,
+     "z": 0
+    },
+    {
+     "id": "b0007v",
+     "kind": "regal",
+     "label": "Regal",
+     "x": 450,
+     "y": 218,
+     "w": 100,
+     "h": 35,
+     "rot": 270,
+     "hz": 120,
+     "z": 0
+    },
+    {
+     "id": "b0007w",
+     "kind": "kuechenzeile",
+     "label": "Küchenzeile",
+     "x": 48,
+     "y": 696,
+     "w": 280,
+     "h": 60,
+     "rot": 90,
+     "hz": 90,
+     "z": 0
+    },
+    {
+     "id": "b0007x",
+     "kind": "kuehlschrank",
+     "label": "Kühlschrank",
+     "x": 435,
+     "y": 802,
+     "w": 60,
+     "h": 65,
+     "rot": 180,
+     "hz": 180,
+     "z": 0
+    },
+    {
+     "id": "b0007y",
+     "kind": "essgruppe",
+     "label": "Essgruppe",
+     "x": 298,
+     "y": 646,
+     "w": 180,
+     "h": 170,
+     "rot": 0,
+     "hz": 75,
+     "z": 0
+    },
+    {
+     "id": "b0007z",
+     "kind": "bett2",
+     "label": "Doppelbett",
+     "x": 652,
+     "y": 324,
+     "w": 180,
+     "h": 200,
+     "rot": 180,
+     "hz": 90,
+     "z": 0
+    },
+    {
+     "id": "b00080",
+     "kind": "nachttisch",
+     "label": "Nachttisch",
+     "x": 537,
+     "y": 414,
+     "w": 45,
+     "h": 40,
+     "rot": 0,
+     "hz": 55,
+     "z": 0
+    },
+    {
+     "id": "b00081",
+     "kind": "nachttisch",
+     "label": "Nachttisch",
+     "x": 767,
+     "y": 414,
+     "w": 45,
+     "h": 40,
+     "rot": 0,
+     "hz": 55,
+     "z": 0
+    },
+    {
+     "id": "b00082",
+     "kind": "kommode",
+     "label": "Kommode",
+     "x": 652,
+     "y": 48,
+     "w": 140,
+     "h": 45,
+     "rot": 0,
+     "hz": 80,
+     "z": 0
+    },
+    {
+     "id": "b00083",
+     "kind": "bett1",
+     "label": "Einzelbett",
+     "x": 871,
+     "y": 334,
+     "w": 90,
+     "h": 200,
+     "rot": 0,
+     "hz": 90,
+     "z": 0
+    },
+    {
+     "id": "b00084",
+     "kind": "schreibtisch",
+     "label": "Schreibtisch",
+     "x": 1044,
+     "y": 344,
+     "w": 120,
+     "h": 70,
+     "rot": 270,
+     "hz": 75,
+     "z": 0
+    },
+    {
+     "id": "b00085",
+     "kind": "regal",
+     "label": "Regal",
+     "x": 966,
+     "y": 36,
+     "w": 100,
+     "h": 35,
+     "rot": 0,
+     "hz": 90,
+     "z": 0
+    },
+    {
+     "id": "b00086",
+     "kind": "bett1",
+     "label": "Einzelbett",
+     "x": 1357,
+     "y": 334,
+     "w": 90,
+     "h": 200,
+     "rot": 0,
+     "hz": 90,
+     "z": 0
+    },
+    {
+     "id": "b00087",
+     "kind": "schreibtisch",
+     "label": "Schreibtisch",
+     "x": 1161,
+     "y": 344,
+     "w": 120,
+     "h": 70,
+     "rot": 90,
+     "hz": 75,
+     "z": 0
+    },
+    {
+     "id": "b00088",
+     "kind": "kommode",
+     "label": "Kommode",
+     "x": 1246,
+     "y": 43,
+     "w": 100,
+     "h": 45,
+     "rot": 0,
+     "hz": 80,
+     "z": 0
+    },
+    {
+     "id": "b00089",
+     "kind": "bett1",
+     "label": "Einzelbett",
+     "x": 537,
+     "y": 732,
+     "w": 90,
+     "h": 200,
+     "rot": 0,
+     "hz": 90,
+     "z": 0
+    },
+    {
+     "id": "b0008a",
+     "kind": "schrank",
+     "label": "Kleiderschrank",
+     "x": 764,
+     "y": 722,
+     "w": 150,
+     "h": 60,
+     "rot": 270,
+     "hz": 220,
+     "z": 0
+    },
+    {
+     "id": "b0008b",
+     "kind": "schreibtisch",
+     "label": "Schreibtisch",
+     "x": 714,
+     "y": 611,
+     "w": 110,
+     "h": 70,
+     "rot": 0,
+     "hz": 75,
+     "z": 0
+    },
+    {
+     "id": "b0008c",
+     "kind": "schreibtisch",
+     "label": "Schreibtisch",
+     "x": 886,
+     "y": 797,
+     "w": 140,
+     "h": 70,
+     "rot": 180,
+     "hz": 75,
+     "z": 0
+    },
+    {
+     "id": "b0008d",
+     "kind": "buerostuhl",
+     "label": "Bürostuhl",
+     "x": 886,
+     "y": 737,
+     "w": 60,
+     "h": 60,
+     "rot": 0,
+     "hz": 100,
+     "z": 0
+    },
+    {
+     "id": "b0008e",
+     "kind": "regal",
+     "label": "Regal",
+     "x": 1056,
+     "y": 666,
+     "w": 100,
+     "h": 35,
+     "rot": 270,
+     "hz": 200,
+     "z": 0
+    },
+    {
+     "id": "b0008f",
+     "kind": "sessel",
+     "label": "Sessel",
+     "x": 1024,
+     "y": 782,
+     "w": 80,
+     "h": 80,
+     "rot": 225,
+     "hz": 85,
+     "z": 0
+    },
+    {
+     "id": "b0008g",
+     "kind": "dusche",
+     "label": "Dusche",
+     "x": 1131,
+     "y": 787,
+     "w": 90,
+     "h": 90,
+     "rot": 0,
+     "hz": 200,
+     "z": 0
+    },
+    {
+     "id": "b0008h",
+     "kind": "badewanne",
+     "label": "Badewanne",
+     "x": 1256,
+     "y": 734,
+     "w": 170,
+     "h": 75,
+     "rot": 90,
+     "hz": 58,
+     "z": 0
+    },
+    {
+     "id": "b0008i",
+     "kind": "wc",
+     "label": "WC",
+     "x": 1116,
+     "y": 656,
+     "w": 38,
+     "h": 60,
+     "rot": 90,
+     "hz": 80,
+     "z": 0
+    },
+    {
+     "id": "b0008j",
+     "kind": "waschbecken",
+     "label": "Waschbecken",
+     "x": 1206,
+     "y": 599,
+     "w": 60,
+     "h": 45,
+     "rot": 0,
+     "hz": 85,
+     "z": 0
+    },
+    {
+     "id": "b0008k",
+     "kind": "waschmaschine",
+     "label": "Waschmaschine",
+     "x": 1356,
+     "y": 800,
+     "w": 60,
+     "h": 60,
+     "rot": 0,
+     "hz": 85,
+     "z": 0
+    },
+    {
+     "id": "b0008l",
+     "kind": "trockner",
+     "label": "Trockner",
+     "x": 1356,
+     "y": 737,
+     "w": 60,
+     "h": 60,
+     "rot": 0,
+     "hz": 85,
+     "z": 0
+    },
+    {
+     "id": "b0008m",
+     "kind": "garderobe",
+     "label": "Garderobe",
+     "x": 1172,
+     "y": 466,
+     "w": 150,
+     "h": 40,
+     "rot": 0,
+     "hz": 180,
+     "z": 0
+    }
+   ],
+   "texts": [
+    {
+     "id": "b0007n",
+     "x": 240,
+     "y": 90,
+     "text": "Dachfenster",
+     "size": 18
+    },
+    {
+     "id": "b0007o",
+     "x": 650,
+     "y": 90,
+     "text": "Dachfenster",
+     "size": 18
+    },
+    {
+     "id": "b0007p",
+     "x": 970,
+     "y": 90,
+     "text": "Dachfenster",
+     "size": 18
+    }
+   ],
+   "dims": [],
+   "bg": null
+  }
+ ],
+ "cur": 0,
+ "images": {},
+ "opts": {
+  "wallT": 24,
+  "autoWalls": true,
+  "doorW": 88.5,
+  "winW": 120,
+  "openW": 100,
+  "snapGrid": true,
+  "snapObj": true,
+  "showGrid": true,
+  "showDims": true,
+  "showBelow": true,
+  "autoDims": false
+ },
+ "meta": {
+  "addr": "Musterstraße 5, 12345 Musterstadt",
+  "client": "",
+  "author": "",
+  "north": 0,
+  "showNorth": true
+ }
+}

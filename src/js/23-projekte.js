@@ -43,7 +43,7 @@ async function openProjects(){
  await persistNow();const list=await listProjects();
  $('#pmBody').innerHTML=`<div class="plist">`+list.map(p=>`<div class="pi ${p.id===doc.id?'cur':''}" data-id="${p.id}">
    <div class="pn"><b>${esc(p.name)}</b>${p.id===doc.id?'<em>geöffnet</em>':''}<span>${p.floors} ${p.floors===1?'Etage':'Etagen'} · ${fmt(p.wfl||0)} m² Wohnfläche · geändert ${dt(p.updated)}</span></div>
-   <div class="pa"><button class="b ${p.id===doc.id?'':'pri'}" data-pa="open">${p.id===doc.id?'Weiter bearbeiten':'Öffnen'}</button><button class="b" data-pa="dup">Kopie</button><button class="b" data-pa="ver">Sicherungen</button><button class="b danger" data-pa="del">Löschen</button></div></div>`).join('')+`</div>`+
+   <div class="pa"><button class="b ${p.id===doc.id?'':'pri'}" data-pa="open">${p.id===doc.id?'Weiter bearbeiten':'Öffnen'}</button><button class="b" data-pa="dup">Kopie</button><button class="b" data-pa="ver">Sicherungen</button><button class="b danger" data-pa="del">Löschen</button></div></div>`).join('')+`</div><div class="mbtns" style="justify-content:flex-start"><button class="b" id="pmEx">+ Neues Projekt aus Beispielwohnung …</button></div>`+
   `<p class="tip">Alle Projekte werden automatisch in diesem Browser gespeichert. Zusätzlich legt das Programm bis zu ${BACKUP_KEEP} Sicherungskopien je Projekt an. Zum Weitergeben oder als Datensicherung: „Speichern“ (Datei).</p>`;
  $('#pmTitle').textContent='Projekte';pm().classList.remove('hidden');}
 async function showVersions(id){const p=await getProject(id);const v=(await rq(st('versions').index('pid').getAll(id))).sort((a,b)=>b.t-a.t);

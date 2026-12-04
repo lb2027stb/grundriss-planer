@@ -26,10 +26,9 @@ function buildUI(){
  $('#snapGrid').addEventListener('change',e=>{doc.opts.snapGrid=e.target.checked;save();});
  $('#snapObj').addEventListener('change',e=>{doc.opts.snapObj=e.target.checked;save();});
  $('#mStart').addEventListener('click',closeModal);
- $('#mSample').addEventListener('click',()=>{const hasContent=doc.floors.some(f=>f.walls.length||f.rooms.length||f.items.length);
-  if(hasContent&&!confirm('Beispiel laden? Ihr aktueller Plan wird ersetzt (Rückgängig ist möglich).'))return;pushUndo();doc=buildSample();sel=null;msel=[];closeModal();refreshAll();fitView();});
+ $('#mSample').addEventListener('click',openExamples);
  window.addEventListener('resize',()=>renderOverlay());
- $('#pmodal').addEventListener('click',e=>{if(e.target.id==='pmodal'||e.target.closest('#pmClose'))return closeProjects();const b=e.target.closest('[data-pa]');if(b)projAction(b.dataset.pa,b.closest('.pi'));});
+ $('#pmodal').addEventListener('click',e=>{if(e.target.id==='pmodal'||e.target.closest('#pmClose'))return closeProjects();const ex=e.target.closest('[data-ex]');if(ex)return startExample(+ex.dataset.ex);if(e.target.closest('#pmEx'))return openExamples();const b=e.target.closest('[data-pa]');if(b)projAction(b.dataset.pa,b.closest('.pi'));});
 }
 function openModal(){$('#modal').classList.remove('hidden');}
 function closeModal(){$('#modal').classList.add('hidden');}
