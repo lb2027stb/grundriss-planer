@@ -21,7 +21,7 @@ function buildUI(){
  $('#roomNames').innerHTML=ROOM_NAMES.map(n=>`<option value="${n}">`).join('');
  document.querySelector('header').addEventListener('click',e=>{const b=e.target.closest('[data-cmd]');if(!b)return;
   ({new:newProject,proj:openProjects,
-    open:openFile,save:saveFile,csv:exportCSV,undo,redo,zin:()=>zoomBtn(1.25),zout:()=>zoomBtn(0.8),fit:fitView,png:exportPNG,svg:exportSVGFile,print:printPlan,help:openModal})[b.dataset.cmd]();
+    open:openFile,save:saveFile,csv:exportCSV,tbl:()=>toggleTable(),undo,redo,zin:()=>zoomBtn(1.25),zout:()=>zoomBtn(0.8),fit:fitView,png:exportPNG,svg:exportSVGFile,print:printPlan,help:openModal})[b.dataset.cmd]();
   document.body.classList.remove('menu');});
  $('#snapGrid').addEventListener('change',e=>{doc.opts.snapGrid=e.target.checked;save();});
  $('#snapObj').addEventListener('change',e=>{doc.opts.snapObj=e.target.checked;save();});

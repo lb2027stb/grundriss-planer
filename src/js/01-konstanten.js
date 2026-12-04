@@ -25,7 +25,7 @@ const Z0={heizkoerper:15,steckdose:30,schalter:105,lan:30,leuchte:240,rauchmelde
 const SYMBOL_KINDS=new Set(['steckdose','schalter','leuchte','lan','rauchmelder']);
 const H3={kamin:110,garderobe:180,spuelmaschine:85,bidet:40,doppelwt:85,trockner:85,heizkoerper:60,steckdose:8,schalter:8,leuchte:10,lan:8,rauchmelder:5,sofa:85,sofa_l:85,sessel:85,couchtisch:45,tv:50,regal:200,pflanze:120,essgruppe:75,tisch:75,tisch_rund:75,stuhl:90,bett2:90,bett1:90,nachttisch:55,schrank:220,kommode:85,kuechenzeile:90,herd:90,spuele:90,kuehlschrank:180,insel:90,wc:80,waschbecken:85,dusche:200,badewanne:58,waschmaschine:85,schreibtisch:75,buerostuhl:100,treppe:270,auto:150,kasten:100};
 const ICON={
- new:'M6 3h8l4 4v14H6z M14 3v4h4', proj:'M3 6h7l2 2h9v11H3z M3 10h18', csv:'M4 4h16v16H4z M4 9h16 M4 14h16 M10 9v11', open:'M3 7h6l2 2h10v10H3z', save:'M5 3h12l2 2v16H5z M8 3v5h8V3 M8 21v-7h8v7',
+ new:'M6 3h8l4 4v14H6z M14 3v4h4', proj:'M3 6h7l2 2h9v11H3z M3 10h18', csv:'M4 4h16v16H4z M4 9h16 M4 14h16 M10 9v11', tbl:'M3 5h18v14H3z M3 10h18 M3 14.5h18 M8 5v14 M8 10h0', open:'M3 7h6l2 2h10v10H3z', save:'M5 3h12l2 2v16H5z M8 3v5h8V3 M8 21v-7h8v7',
  undo:'M9 14L4 9l5-5 M4 9h11a5 5 0 010 10h-4', redo:'M15 14l5-5-5-5 M20 9H9a5 5 0 000 10h4',
  fit:'M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5', zin:'M11 4a7 7 0 110 14 7 7 0 010-14z M20 20l-4-4 M11 8v6 M8 11h6', zout:'M11 4a7 7 0 110 14 7 7 0 010-14z M20 20l-4-4 M8 11h6',
  png:'M4 5h16v14H4z M4 16l5-5 4 4 3-3 4 4 M15.5 7.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3z', svg:'M8 6l-5 6 5 6 M16 6l5 6-5 6',

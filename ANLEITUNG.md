@@ -17,6 +17,11 @@ anderes Gerät: „Speichern“ → `.grundriss.json` → dort „Öffnen“.
 eine davon im Dachgeschoss mit Schräge) und ein Einfamilienhaus. Es entsteht ein neues Projekt,
 das man anpasst (Wände ziehen, Maße eintippen, Möbel verschieben).
 
+**Tabelle (Strg+E** oder Menü „Tabelle“): alle Räume, Wände, Türen/Fenster, Möbel und Texte der
+Etage in einer Liste zum schnellen Eintippen. Tab / Enter springt weiter, Pfeil hoch/runter wechselt
+die Zeile, Klick auf den Spaltenkopf sortiert, ⌖ zeigt das Objekt im Plan, ✕ löscht es.
+Änderungen erscheinen sofort im Plan und lassen sich mit Strg+Z zurücknehmen.
+
 ## Dateien
 | Datei | Zweck |
 |---|---|

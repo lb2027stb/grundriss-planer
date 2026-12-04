@@ -1,7 +1,7 @@
 // Offline-Speicher für die installierte App (nur wirksam, wenn die Seite über https:// geladen wird).
 // Eigene Dateien: erst Netz (damit Updates sofort ankommen), ohne Netz aus dem Speicher.
 // PDF-Bibliothek vom CDN: einmal geladen, danach aus dem Speicher (PDF-Vorlagen dann auch offline).
-const CACHE='grundriss-planer-v4';
+const CACHE='grundriss-planer-v5';
 const FILES=['./','index.html','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
