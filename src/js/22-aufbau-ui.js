@@ -3,6 +3,7 @@ function buildUI(){
  document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)));
  $('#tools').innerHTML=TOOLS.map(t=>t?`<button class="tb" data-t="${t[0]}" title="${t[1]} (${t[2]})">${icon(t[0])}<span>${t[1]}</span><kbd>${t[2]}</kbd></button>`:'<div class="tsep"></div>').join('');
  $('#tools').addEventListener('click',e=>{const b=e.target.closest('.tb');if(b)setTool(b.dataset.t);});
+ const tl=$('#tools'),tEnd=()=>tl.classList.toggle('end',tl.scrollLeft+tl.clientWidth>=tl.scrollWidth-4);tl.addEventListener('scroll',tEnd,{passive:true});window.addEventListener('resize',tEnd);requestAnimationFrame(tEnd);
  renderLib();
  $('#lib').addEventListener('click',e=>{const del=e.target.closest('[data-del]');
   if(del){e.stopPropagation();const t=userTpl().find(x=>x.id===del.dataset.del);if(t&&confirm(`Eigene Vorlage „${t.name}“ löschen?`))setUserTpl(userTpl().filter(x=>x.id!==t.id));return;}

@@ -13,7 +13,7 @@ function setTool(t){
 function renderToolOpts(){
  const o=doc.opts;let s='';
  const selOpt=(id,list,v)=>`<select id="${id}">${list.map(([n,l])=>`<option value="${n}" ${Math.abs(n-v)<0.01?'selected':''}>${l}</option>`).join('')}${list.some(([n])=>Math.abs(n-v)<0.01)?'':`<option selected value="${v}">${fmtN(v)} cm</option>`}</select>`;
- if(tool==='select'&&(coarse()||touchMode))s=`<button class="b tog ${multiMode?'on':''}" id="oMulti">☐ Mehrfachauswahl</button><button class="b" id="oAll">Alles</button>`;
+ if(tool==='select'&&(coarse()||touchMode))s=`<button class="b tog ${multiMode?'on':''}" id="oMulti"><i></i>Mehrfachauswahl</button><button class="b" id="oAll">Alles</button>`;
  if(tool==='wall')s=`<label>Wandtyp ${selOpt('oWall',WALL_TYPES,o.wallT)}</label>`+
   `<span class="lenctl${draft?'':' off'}"><input type="text" id="oLen" inputmode="decimal" placeholder="Länge m" title="Länge in Metern, z. B. 3,5" style="width:96px"><button class="b ic" data-dir="r" title="Länge nach rechts">→</button><button class="b ic" data-dir="d" title="Länge nach unten">↓</button><button class="b ic" data-dir="l" title="Länge nach links">←</button><button class="b ic" data-dir="u" title="Länge nach oben">↑</button></span><button class="b" id="oDone" ${draft?'':'disabled'}>Fertig</button>`;
  if(tool==='room')s=`<label><input type="checkbox" id="oAuto" ${o.autoWalls?'checked':''}> Beim Rechteck Wände erzeugen</label>`+`<label>Wandtyp ${selOpt('oWall',WALL_TYPES,o.wallT)}</label>`;
